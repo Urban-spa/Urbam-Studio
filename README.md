@@ -6,7 +6,7 @@
 
 ## 🔗 Сайт
   
-> **https://твой-логин.github.io/название-репозитория/**
+> **https://urban-spa.github.io/Urbam-Studio/**
 
 ## 📱 Что есть на сайте
 
