@@ -1627,7 +1627,7 @@
                     <p>Подписывайтесь, чтобы не пропустить новые программы</p>
                 </div>
 
-                <!-- Подсказка: показывается один раз при первом открытии вкладки -->
+                <!-- Подсказка: снова показывается при каждом обновлении страницы / новом заходе -->
                 <div class="site-hint" id="hint-links" style="display: none;">
                     <div class="site-hint-badge">
                         <div class="site-hint-icon"><i class="fas fa-lightbulb"></i></div>
@@ -1737,7 +1737,7 @@
                     <p>Нажмите, чтобы раскрыть и посмотреть</p>
                 </div>
 
-                <!-- Подсказка: показывается один раз при первом открытии вкладки -->
+                <!-- Подсказка: снова показывается при каждом обновлении страницы / новом заходе -->
                 <div class="site-hint" id="hint-reviews" style="display: none;">
                     <div class="site-hint-badge">
                         <div class="site-hint-icon"><i class="fas fa-lightbulb"></i></div>
@@ -1931,25 +1931,17 @@
             setTimeout(() => toast.classList.remove('show'), 2500);
         }
 
-        // ===== Подсказки для новичков (показываются 1 раз) =====
+        // ===== Подсказки для новичков (живут один сеанс: сбрасываются при обновлении страницы) =====
         const hintMemory = {};
 
         function hintSeen(key) {
-            if (hintMemory[key]) return true;
-            try {
-                if (localStorage.getItem('urban_hint_' + key) === '1') {
-                    hintMemory[key] = true;
-                    return true;
-                }
-            } catch (e) {}
-            return false;
+            return !!hintMemory[key];
         }
 
         function dismissHint(key) {
             hintMemory[key] = true;
             const el = document.getElementById('hint-' + key);
             if (el) el.style.display = 'none';
-            try { localStorage.setItem('urban_hint_' + key, '1'); } catch (e) {}
             if (navigator.vibrate) navigator.vibrate(10);
         }
 
